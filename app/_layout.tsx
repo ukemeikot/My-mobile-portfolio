@@ -1,24 +1,16 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import React from "react";
+import { Stack } from "expo-router";
+import { Provider as PaperProvider } from "react-native-paper";
+// Removed SafeAreaProvider since it's handled internally or in the (tabs)/_layout.tsx
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    // Keep PaperProvider as it's necessary for react-native-paper components (like Appbar)
+    <PaperProvider>
+      <Stack screenOptions={{ headerShown: false }}>
+        {/* This Stack.Screen renders your (tabs)/_layout.tsx, which handles the main SafeAreaView */}
+        <Stack.Screen name="(tabs)" />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </PaperProvider>
   );
 }
