@@ -298,4 +298,3 @@ const styles = StyleSheet.create({
 });
 
 export default ContactScreen;
-npm
